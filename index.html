@@ -317,14 +317,28 @@ footer .fine{border-top:1px solid rgba(255,255,255,.18);margin-top:30px;padding-
 .suggest button:hover{background:var(--chip)}
 @media(max-width:760px){.searchbox .kbd{display:none}.result .rcat{display:none}}
 
-/* social icons */
-.social{display:flex;gap:8px;align-items:center}
-.social a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
-  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none}
-.social a:hover{background:var(--teal)}
-.social svg{width:19px;height:19px;fill:currentColor}
+/* social buttons — Facebook & LinkedIn, deliberately prominent */
+.social{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:10px 20px;
+  border-radius:999px;color:#fff;text-decoration:none;font-family:"Archivo";font-weight:800;
+  font-size:1rem;letter-spacing:.01em;border:2px solid rgba(255,255,255,.85);
+  box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s ease,filter .15s ease}
+.social a.fb{background:#1877f2}
+.social a.li{background:#0a66c2}
+.social a:hover{filter:brightness(1.12);transform:translateY(-1px);text-decoration:none}
+.social a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.social svg{width:22px;height:22px;fill:currentColor;flex:0 0 22px}
+.brand{flex-wrap:wrap}
 .brand .social{margin-left:18px}
-footer .social{margin-top:16px}
+footer .social{margin-top:18px}
+footer.site .social a{display:inline-flex;padding:10px 20px;color:#fff}
+.comm .social{margin-top:14px}
+.comm .social a{border-color:transparent}
+@media(max-width:760px){
+  .brand .social{flex:1 1 100%;margin-left:0}
+  .brand .social a{flex:1;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.social a{transition:none}.social a:hover{transform:none}}
 
 
 /* mission banner */
@@ -667,7 +681,7 @@ footer .social{margin-top:16px}
         <div class="full">Pacific Association of Quantity Surveyors</div>
       </div>
       <div class="since"><b>Since 1996</b>18 member institutes<br>across the Asia–Pacific</div>
-      <div class="social"><a href="https://www.facebook.com/paqs.net" target="_blank" rel="noopener" aria-label="PAQS on Facebook" title="PAQS on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7z"/></svg></a><a href="#" aria-label="PAQS on LinkedIn (link to be confirmed at migration)" title="PAQS on LinkedIn — link to be confirmed at migration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.9 8.6H4V20h2.9zM5.4 7.3a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.4.8-2.9 1.5V8.6H10V20h2.9v-5.6c0-1.5.7-2.3 1.9-2.3 1.1 0 1.7.7 1.7 2.3V20H20z"/></svg></a></div>
+      <div class="social" aria-label="Follow PAQS on social media"><a class="fb" href="https://www.facebook.com/paqs.net" target="_blank" rel="noopener" aria-label="Follow PAQS on Facebook" title="Follow PAQS on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7z"/></svg><span>Facebook</span></a><a class="li" href="https://www.linkedin.com/company/97408253" target="_blank" rel="noopener" aria-label="Follow PAQS on LinkedIn" title="Follow PAQS on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.9 8.6H4V20h2.9zM5.4 7.3a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.4.8-2.9 1.5V8.6H10V20h2.9v-5.6c0-1.5.7-2.3 1.9-2.3 1.1 0 1.7.7 1.7 2.3V20H20z"/></svg><span>LinkedIn</span></a></div>
     </div>
     <div class="searchwrap">
       <form class="searchbox" id="search-form" role="search">
@@ -828,7 +842,8 @@ footer .social{margin-top:16px}
         the website mirrors them here automatically — always with the post’s cover image or
         poster, exactly as posted, never a text-only card. The website keeps the permanent record —
         member institutes, gallery archive, publications — while Facebook carries the day-to-day
-        updates. <a href="https://www.facebook.com/paqs.net" target="_blank" rel="noopener">Follow PAQS on Facebook ↗</a></div>
+        updates. <a href="https://www.facebook.com/paqs.net" target="_blank" rel="noopener">Follow PAQS on Facebook ↗</a> ·
+        <a href="https://www.linkedin.com/company/97408253" target="_blank" rel="noopener">Follow PAQS on LinkedIn ↗</a></div>
       </div>
     </section>
 
@@ -1070,9 +1085,9 @@ footer .social{margin-top:16px}
           <p style="margin-top:10px"><a href="mailto:secretariat@rism.org.my">secretariat@rism.org.my</a><span class="confirm">To confirm</span><br>
           Tel +603 7955 1773 · Fax +603 7955 0253<span class="confirm">To confirm</span></p></div>
         <div class="comm"><h3>Facebook &amp; LinkedIn</h3>
-          <p><a href="https://www.facebook.com/paqs.net" target="_blank" rel="noopener">PAQS on Facebook ↗</a> —
-          congress photos, videos and announcements, mirrored on this site’s home page.
-          LinkedIn carries CPD and networking posts (page link to be confirmed at migration).</p></div>
+          <p>Follow PAQS for congress photos, videos and announcements on Facebook, and
+          CPD and networking posts on LinkedIn.</p>
+          <div class="social" aria-label="Follow PAQS on social media"><a class="fb" href="https://www.facebook.com/paqs.net" target="_blank" rel="noopener" aria-label="Follow PAQS on Facebook" title="Follow PAQS on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7z"/></svg><span>Facebook</span></a><a class="li" href="https://www.linkedin.com/company/97408253" target="_blank" rel="noopener" aria-label="Follow PAQS on LinkedIn" title="Follow PAQS on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.9 8.6H4V20h2.9zM5.4 7.3a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.4.8-2.9 1.5V8.6H10V20h2.9v-5.6c0-1.5.7-2.3 1.9-2.3 1.1 0 1.7.7 1.7 2.3V20H20z"/></svg><span>LinkedIn</span></a></div></div>
         <div class="comm"><h3>Member institutes</h3>
           <p>Find your national institute, with its address, on the
           <a href="#" data-goto="members">Members page</a> — each one is the first point of
@@ -1150,7 +1165,7 @@ footer .social{margin-top:16px}
         <h3>PAQS</h3>
         <p style="margin:0;max-width:34em">Pacific Association of Quantity Surveyors — uniting
           quantity surveying and cost engineering institutes across the Asia–Pacific since 1996.</p>
-        <div class="social"><a href="https://www.facebook.com/paqs.net" target="_blank" rel="noopener" aria-label="PAQS on Facebook" title="PAQS on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7z"/></svg></a><a href="#" aria-label="PAQS on LinkedIn (link to be confirmed at migration)" title="PAQS on LinkedIn — link to be confirmed at migration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.9 8.6H4V20h2.9zM5.4 7.3a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.4.8-2.9 1.5V8.6H10V20h2.9v-5.6c0-1.5.7-2.3 1.9-2.3 1.1 0 1.7.7 1.7 2.3V20H20z"/></svg></a></div>
+        <div class="social" aria-label="Follow PAQS on social media"><a class="fb" href="https://www.facebook.com/paqs.net" target="_blank" rel="noopener" aria-label="Follow PAQS on Facebook" title="Follow PAQS on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7z"/></svg><span>Facebook</span></a><a class="li" href="https://www.linkedin.com/company/97408253" target="_blank" rel="noopener" aria-label="Follow PAQS on LinkedIn" title="Follow PAQS on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.9 8.6H4V20h2.9zM5.4 7.3a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.4.8-2.9 1.5V8.6H10V20h2.9v-5.6c0-1.5.7-2.3 1.9-2.3 1.1 0 1.7.7 1.7 2.3V20H20z"/></svg><span>LinkedIn</span></a></div>
       </div>
       <div>
         <h3>Explore</h3>
