@@ -1,0 +1,39 @@
+backend:
+  name: github
+  repo: josephhku-del/paqs-website
+  branch: main
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+collections:
+  - name: news
+    label: News
+    folder: "content/news"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Date, name: date, widget: datetime}
+      - {label: Cover image, name: cover, widget: image, required: false}
+      - {label: Facebook post URL, name: facebook_url, widget: string, required: false}
+      - {label: Body, name: body, widget: markdown}
+  - name: journal
+    label: PAQS Journal
+    folder: "content/journal"
+    create: true
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Volume/Issue, name: issue, widget: string}
+      - {label: Date, name: date, widget: datetime}
+      - {label: Cover, name: cover, widget: image, required: false}
+      - {label: PDF, name: pdf, widget: file, required: false}
+      - {label: Abstract, name: body, widget: markdown}
+  - name: gallery
+    label: Gallery albums
+    folder: "content/gallery"
+    create: true
+    fields:
+      - {label: Album title, name: title, widget: string}
+      - {label: Year, name: year, widget: number}
+      - {label: City, name: city, widget: string}
+      - {label: Cover, name: cover, widget: image, required: false}
+      - {label: Photos, name: photos, widget: list, field: {label: Photo, name: photo, widget: image}}
