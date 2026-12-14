@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://paqs-new.pages.dev/sitemap.xml
