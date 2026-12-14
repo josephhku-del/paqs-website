@@ -1,0 +1,15 @@
+name: Facebook News Sync
+on:
+  schedule: [{cron: '0 1 * * *'}]  # 09:00 HKT daily
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/sync_facebook.py
+        env: {FB_PAGE_ID: "${{ secrets.FB_PAGE_ID }}", FB_PAGE_TOKEN: "${{ secrets.FB_PAGE_TOKEN }}"}
+      - run: |
+          git config user.name "PAQS News Bot"; git config user.email "actions@github.com"
+          git add content/news && git diff --cached --quiet || (git commit -m "Auto-publish Facebook news" && git push)
