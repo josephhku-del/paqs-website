@@ -408,6 +408,7 @@ footer .fine{border-top:1px solid rgba(255,255,255,.18);margin-top:30px;padding-
 .search-hit{outline:3px solid var(--gold)!important;outline-offset:2px;scroll-margin-top:210px;
   box-shadow:0 0 0 6px rgba(201,154,46,.22),var(--shadow)!important}
 .row.search-hit{background:rgba(201,154,46,.14)}
+.stop.search-hit{background:rgba(201,154,46,.14);border-radius:10px}
 .filter-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--chip);
   border:1px solid var(--line);border-radius:12px;padding:11px 16px;margin:0 0 18px;font-weight:600}
 .filter-bar button{margin-left:auto;border:1px solid var(--line);background:var(--surface);
@@ -2780,6 +2781,29 @@ window.scrollToSearchHit=function(el){
     window.scrollTo({top:Math.max(0,y),behavior:"instant"});
   });
 };
+window.clearSearchHits=function(){
+  Array.prototype.forEach.call(document.querySelectorAll(".search-hit"),function(el){
+    el.classList.remove("search-hit");
+  });
+};
+window.highlightSearchHit=function(el){
+  if(!el) return false;
+  window.clearSearchHits();
+  el.classList.add("search-hit");
+  window.scrollToSearchHit(el);
+  return true;
+};
+/* exact member institute / person from site search: highlight that one
+   card or row (people are keyed by section + index, so the same person
+   in two roles lands on the role that was clicked) and scroll to it */
+window.showMember=function(id){
+  return window.highlightSearchHit(
+    document.querySelector('#member-grid .member[data-member="'+id+'"]'));
+};
+window.showPerson=function(id){
+  return window.highlightSearchHit(
+    document.querySelector('#page-leadership [data-person="'+id+'"]'));
+};
 window.clearNewsFilter=function(){
   var bar=document.getElementById("news-filter-bar"); if(bar) bar.hidden=true;
   Array.prototype.forEach.call(document.querySelectorAll("#all-news .card"),function(c){
@@ -2812,7 +2836,7 @@ document.getElementById("hero-logos").innerHTML = MEMBERS.map(function(m){
 }).join("");
 
 document.getElementById("member-grid").innerHTML = MEMBERS.map(function(m){
-  return '<div class="member'+(m[3]==="associate"?" assoc":"")+'">'+
+  return '<div class="member'+(m[3]==="associate"?" assoc":"")+'" data-member="'+esc(m[0])+'">'+
     '<div class="logo-plate'+(m[6]?" dark":"")+'"><img src="'+LOGOS[m[5]]+'" alt="'+esc(m[0])+' — '+esc(m[1])+' logo" loading="lazy"></div>'+
     '<div class="place">'+esc(m[2])+
     '</div><div class="abbr">'+esc(m[0])+'</div><div class="inst">'+esc(m[1])+'</div>'+
@@ -2909,7 +2933,7 @@ modal.addEventListener("click",function(e){ if(e.target===modal) modal.classList
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") modal.classList.remove("open"); });
 
 function stopHtml(s){
-  return '<div class="stop'+(s[3]?" future":"")+'"><span class="yr">'+s[0]+'</span>'+
+  return '<div class="stop'+(s[3]?" future":"")+'" data-congress-year="'+s[0]+'"><span class="yr">'+s[0]+'</span>'+
     '<span class="city">'+esc(s[1])+'</span><div class="note">'+esc(s[2])+'</div></div>';
 }
 var half = Math.ceil(JOURNEY.length/2);
@@ -3673,8 +3697,8 @@ var OFFICERS = [
   ["Treasurer","Dr James Cameron","AIQS · Australia","lead-james"],
   ["Advisor","Prof. Chitra Weddikkara","IQSSL · Sri Lanka","lead-chitra"]
 ];
-document.getElementById("officers").innerHTML = OFFICERS.map(function(o){
-  return '<div class="person"><img class="portrait" src="'+PHOTOS[o[3]]+'" alt="Portrait of '+esc(o[1])+'" loading="lazy">'+
+document.getElementById("officers").innerHTML = OFFICERS.map(function(o,i){
+  return '<div class="person" data-person="officer-'+i+'"><img class="portrait" src="'+PHOTOS[o[3]]+'" alt="Portrait of '+esc(o[1])+'" loading="lazy">'+
     '<div class="role">'+esc(o[0])+'</div><h3>'+esc(o[1])+'</h3><p>'+esc(o[2])+'</p></div>';
 }).join("");
 
@@ -3706,14 +3730,14 @@ var EXECUTIVES = [
   ["Executive Committee Member","Sr Eric Khoo (PAQS)","Representing PAQS · photo: Asia Awards","exec-eric","Portrait of Sr Eric Khoo"],
   ["Executive Committee Member","Sr Khor Tse Eng","SISV","exec-khor","Portrait of Sr Khor Tse Eng",null,null,"full"]
 ];
-document.getElementById("executives").innerHTML = EXECUTIVES.map(function(e){
+document.getElementById("executives").innerHTML = EXECUTIVES.map(function(e,i){
   var thumb = e[3]
     ? '<img class="thumb'+(e[7] ? ' '+esc(e[7]) : '')+'" src="'+PHOTOS[e[3]]+'" alt="'+esc(e[4])+'" loading="lazy" referrerpolicy="no-referrer"'+
       (e[5] ? ' data-fallback-src="'+esc(e[5])+'"' : '')+
       (e[6] ? ' data-fallback-initials="'+esc(e[6])+'"' : '')+'>'
     : '<span class="thumb initials" aria-hidden="true">'+esc(e[4])+'</span>';
   var slug = COMMITTEE_SLUGS[e[0]];
-  return '<div class="row prow">'+thumb+
+  return '<div class="row prow" data-person="executive-'+i+'">'+thumb+
     '<span class="when" style="flex-basis:230px">'+esc(e[0])+'</span>'+
     '<span class="what"><b>'+esc(e[1])+'</b>'+(e[2]?'<small>'+esc(e[2])+'</small>':'')+'</span>'+
     (slug ? '<span class="cat"><a href="#committee-'+slug+'">Open committee page →</a></span>' : '')+
@@ -3745,8 +3769,8 @@ var PAST_CHAIRS = [
   ["1999–2001","Peter Beddek","NZIQS","past-peter"],["1997–99","Edward Tang","SISV","past-edward"],
   ["1995–97","Prof. Dennis Lenard","AIQS — first Chairman","past-dennis"]
 ];
-document.getElementById("past-chairs").innerHTML = PAST_CHAIRS.map(function(c){
-  return '<div class="row prow"><img class="thumb" src="'+PHOTOS[c[3]]+'" alt="Portrait of '+esc(c[1])+'" loading="lazy">'+
+document.getElementById("past-chairs").innerHTML = PAST_CHAIRS.map(function(c,i){
+  return '<div class="row prow" data-person="past-chair-'+i+'"><img class="thumb" src="'+PHOTOS[c[3]]+'" alt="Portrait of '+esc(c[1])+'" loading="lazy">'+
     '<span class="when">'+esc(c[0])+'</span><span class="what"><b>'+esc(c[1])+'</b></span>'+
     '<span class="cat">'+esc(c[2])+'</span></div>';
 }).join("");
@@ -4096,6 +4120,7 @@ function showPage(id, anchor, extra){
   }
   /* plain navigation starts unfiltered; search/data-goto handlers
      re-apply their exact filter after showPage returns */
+  if(window.clearSearchHits) window.clearSearchHits();
   if(id==="news" && window.clearNewsFilter) window.clearNewsFilter();
   if(id==="publication" && window.setPubQuery) window.setPubQuery("");
   if(id==="gallery" && window.resetGallery) window.resetGallery();
@@ -4213,13 +4238,14 @@ routeHash();
   add("Resource","YQSG chair messages","Chairperson’s Message from Lauren Wilson (December 2026) and messages from Young QS Group chairs since 2009","resources","yqsg young chair chairman chairperson message lauren wilson kia ora nga mihi karen wong",null,null,"yqsg-messages");
   add("Page","Contact & Secretariat","PAQS Secretariat c/o RISM, Malaysia","contact","email address secretariat rism phone enquiries");
   add("Page","PAQS Promotion Video 2026","“One profession. One Pacific.” — the PAQS film","home","video film youtube promotion");
-  add("Congress","31st PAQS Congress 2027 — Qingdao, China","23–27 September 2027 · Qingdao International Conference Center · hosted by CCEA","home","qingdao china 2027 31st next congress paqs2027");
-  add("Congress","32nd PAQS Congress — ICEC–PAQS Joint World Congress 2028, Hong Kong","2028 · hosted by HKIS · Beyond the Algorithm","home","hong kong hk 2028 32nd icec joint world congress hkis");
+  add("Congress","31st PAQS Congress 2027 — Qingdao, China","23–27 September 2027 · Qingdao International Conference Center · hosted by CCEA","journey","qingdao china 2027 31st next congress paqs2027",null,null,null,{kind:"congress",year:2027});
+  add("Congress","32nd PAQS Congress — ICEC–PAQS Joint World Congress 2028, Hong Kong","2028 · hosted by HKIS · Beyond the Algorithm","journey","hong kong hk 2028 32nd icec joint world congress hkis",null,null,null,{kind:"congress",year:2028});
 
   MEMBERS.forEach(function(m){
     add(m[3]==="associate"?"Associate member":"Member institute",
       m[0]+" — "+m[1], m[2]+" · "+m[4], "members",
-      "quantity surveying qs cost engineering institute "+m[2]);
+      "quantity surveying qs cost engineering institute "+m[2],
+      null, null, null, {kind:"member",id:m[0]});
   });
   COMMITTEES.forEach(function(c){
     add("Committee", c[0], c[1], "committee",
@@ -4230,15 +4256,16 @@ routeHash();
   NEWS.forEach(function(n,i){ add("News", n.title, n.date, "news", n.text, null, null, null, {kind:"news",index:i}); });
   PUBS.forEach(function(p){ add("Publication", p[0], p[1]+" · "+p[2], "publication", "pdf report newsletter", null, null, null, {kind:"pub",file:p[4]}); });
   JOURNEY.forEach(function(j){
-    add("Congress", j[0]+" — "+j[1], j[2], "journey", "congress "+j[0]+" "+j[1]);
+    add("Congress", j[0]+" — "+j[1], j[2], "journey", "congress "+j[0]+" "+j[1],
+      null, null, null, {kind:"congress",year:j[0]});
   });
   ALBUMS.forEach(function(a){
     add("Photo album", a.title+" photos", a.city+" · "+(a.awaiting?"photos awaiting":a.count+" photos"), "gallery",
       "photos album gallery "+a.year+" "+a.city, a.id, null, null, {kind:"album",id:a.id});
   });
-  OFFICERS.forEach(function(o){ add("Leadership", o[1], o[0]+" · "+o[2], "leadership","chair board"); });
-  EXECUTIVES.forEach(function(e){ add("Leadership", e[1], e[0]+(e[2]?" · "+e[2]:""), "leadership","committee chair board "+e[0]); });
-  PAST_CHAIRS.forEach(function(c){ add("Past Chairman", c[1], c[0]+" · "+c[2], "leadership","past chair chairman history"); });
+  OFFICERS.forEach(function(o,i){ add("Leadership", o[1], o[0]+" · "+o[2], "leadership","chair board",null,null,null,{kind:"person",id:"officer-"+i}); });
+  EXECUTIVES.forEach(function(e,i){ add("Leadership", e[1], e[0]+(e[2]?" · "+e[2]:""), "leadership","committee chair board "+e[0],null,null,null,{kind:"person",id:"executive-"+i}); });
+  PAST_CHAIRS.forEach(function(c,i){ add("Past Chairman", c[1], c[0]+" · "+c[2], "leadership","past chair chairman history",null,null,null,{kind:"person",id:"past-chair-"+i}); });
 
   /* synonyms: searching the left term also matches the right-hand words */
   var SYN = {
@@ -4374,11 +4401,18 @@ routeHash();
     var q=input.value.trim();
     close(); input.blur();
     /* deep items scroll to themselves, so no page-top/anchor scroll */
-    showPage(item.page, item.deep ? null : (item.anchor||null));
+    showPage(item.page, item.deep ? null : (item.anchor||null),
+      item.deep && item.deep.kind==="congress" ? "congresses" : null);
     if(item.deep && item.deep.kind==="pub" && window.showPublication)
       window.showPublication(item.deep.file, q, item.title);
     else if(item.deep && item.deep.kind==="news" && window.showNewsItem)
       window.showNewsItem(item.deep.index, item.title);
+    else if(item.deep && item.deep.kind==="member" && window.showMember)
+      window.showMember(item.deep.id);
+    else if(item.deep && item.deep.kind==="person" && window.showPerson)
+      window.showPerson(item.deep.id);
+    else if(item.deep && item.deep.kind==="congress" && window.showCongress)
+      window.showCongress(item.deep.year);
     else if(item.deep && item.deep.kind==="album"){
       if(window.highlightAlbum) window.highlightAlbum(item.deep.id);
       openAlbum(item.deep.id);
@@ -4525,6 +4559,14 @@ EVENTS.forEach(function(e){
 
   function select(i,fly){
     i=Math.max(0,Math.min(EVENTS.length-1,i));
+    /* moving to another year drops the search highlight; re-selecting
+       the same year (map refresh after landing) keeps it */
+    if(i!==current){
+      card.classList.remove("search-hit");
+      Array.prototype.forEach.call(
+        document.querySelectorAll("#congress-section .stop.search-hit"),
+        function(el){ el.classList.remove("search-hit"); });
+    }
     current=i; var e=EVENTS[i];
     slider.value=i; yearEl.textContent=e.y; renderCard(e);
     Array.prototype.forEach.call(track.children,function(el,j){
@@ -4547,6 +4589,34 @@ EVENTS.forEach(function(e){
       else map.flyTo([e.olat,e.olng],6,{duration:1.1});
     }
   }
+
+  /* exact congress from site search: the caller has already switched
+     History to the congress view; select that year so map pin, timeline,
+     year list and detail card all agree, highlight the card (and its
+     line in the every-stop list) and scroll to the card. 2020 has no
+     map event — the 24th Congress was not held — so land on its line
+     in the list, with the 2021 card (which explains the gap) selected. */
+  window.showCongress=function(year){
+    var stop=document.querySelector(
+      '#congress-section .stop[data-congress-year="'+year+'"]');
+    var i=-1;
+    EVENTS.forEach(function(e,j){ if(e.y===year) i=j; });
+    if(i>-1){
+      select(i,true);
+      if(window.clearSearchHits) window.clearSearchHits();
+      card.classList.add("search-hit");
+      if(stop) stop.classList.add("search-hit");
+      if(window.scrollToSearchHit) window.scrollToSearchHit(card);
+      return true;
+    }
+    if(stop){
+      var j=-1;
+      EVENTS.forEach(function(e,k){ if(e.y===2021) j=k; });
+      if(j>-1) select(j,false);
+      return window.highlightSearchHit ? window.highlightSearchHit(stop) : false;
+    }
+    return false;
+  };
 
   slider.addEventListener("input",function(){ select(+slider.value,true); });
   document.getElementById("ev-prev").addEventListener("click",function(){ select(current-1,true); });
