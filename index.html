@@ -404,6 +404,14 @@ footer .fine{border-top:1px solid rgba(255,255,255,.18);margin-top:30px;padding-
   border-radius:999px;padding:8px 14px;font-weight:600}
 .suggest button:hover{background:var(--chip)}
 @media(max-width:760px){.searchbox .kbd{display:none}.result .rcat{display:none}}
+/* exact item landed on from site search */
+.search-hit{outline:3px solid var(--gold)!important;outline-offset:2px;scroll-margin-top:210px;
+  box-shadow:0 0 0 6px rgba(201,154,46,.22),var(--shadow)!important}
+.row.search-hit{background:rgba(201,154,46,.14)}
+.filter-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--chip);
+  border:1px solid var(--line);border-radius:12px;padding:11px 16px;margin:0 0 18px;font-weight:600}
+.filter-bar button{margin-left:auto;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700}
 
 /* social buttons — Facebook & LinkedIn, deliberately prominent */
 .social{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -1378,6 +1386,7 @@ details.msg::after,.comm-fold::after{content:"";display:table;clear:both}
       <div class="sec-head"><h2>News &amp; events</h2><div class="rule"></div></div>
       <p class="lede">The ten latest items — announcements, congress reports and webinars,
         newest first. Older news (20+ pages) follows as an archive list.</p>
+      <div class="filter-bar" id="news-filter-bar" hidden><span id="news-filter-label"></span><button type="button" id="news-filter-clear">Show all news</button></div>
       <div class="news-grid" id="all-news"></div>
     </section>
   </div>
@@ -2754,12 +2763,48 @@ function newsCard(n){
     ? '<div class="thumb'+(n.fit==="contain"?" poster":"")+'">'+badge+play+
       '<img src="'+n.img+'" alt="'+esc(n.alt||"")+'" loading="lazy"'+imgStyle+'></div>'
     : '<div class="thumb plain">'+badge+esc(n.plain||"PAQS")+'</div>';
-  return '<article class="card">'+thumb+'<div class="body"><div class="date">'+esc(n.date)+
+  return '<article class="card" data-news-index="'+NEWS.indexOf(n)+'">'+thumb+'<div class="body"><div class="date">'+esc(n.date)+
     '</div><h3>'+esc(n.title)+'</h3><p>'+esc(n.text)+'</p>'+
     '<a class="more" href="'+(n.url||"#")+'" target="_blank" rel="noopener">Read more</a></div></article>';
 }
 document.getElementById("home-news").innerHTML = NEWS.slice(0,4).map(newsCard).join("");
 document.getElementById("all-news").innerHTML = NEWS.map(newsCard).join("");
+/* land on the exact news item from site search: filter to it, highlight
+   it, and offer one tap back to the full list */
+/* scroll an exact search hit clear of the tall sticky header */
+window.scrollToSearchHit=function(el){
+  requestAnimationFrame(function(){
+    var head=document.querySelector("header.site");
+    var off=(head?head.getBoundingClientRect().height:0)+16;
+    var y=el.getBoundingClientRect().top+window.scrollY-off;
+    window.scrollTo({top:Math.max(0,y),behavior:"instant"});
+  });
+};
+window.clearNewsFilter=function(){
+  var bar=document.getElementById("news-filter-bar"); if(bar) bar.hidden=true;
+  Array.prototype.forEach.call(document.querySelectorAll("#all-news .card"),function(c){
+    c.hidden=false; c.classList.remove("search-hit");
+  });
+};
+window.showNewsItem=function(idx,label){
+  var cards=document.querySelectorAll("#all-news .card"), hit=null, shown=0;
+  Array.prototype.forEach.call(cards,function(c){
+    var on = idx!==null && idx!==undefined
+      ? +c.getAttribute("data-news-index")===idx
+      : (c.textContent.toLowerCase().indexOf((label||"").toLowerCase())>-1);
+    c.hidden=!on; c.classList.toggle("search-hit",!!on);
+    if(on){ shown++; if(!hit) hit=c; }
+  });
+  if(!shown){ window.clearNewsFilter(); return; }
+  var bar=document.getElementById("news-filter-bar");
+  document.getElementById("news-filter-label").textContent =
+    (idx!==null && idx!==undefined ? "From search: " : "News matching \u201c")+
+    label+(idx!==null && idx!==undefined ? "" : "\u201d")+
+    " \u2014 "+shown+" item"+(shown>1?"s":"");
+  if(bar) bar.hidden=false;
+  if(hit) window.scrollToSearchHit(hit);
+};
+document.getElementById("news-filter-clear").addEventListener("click",window.clearNewsFilter);
 
 document.getElementById("hero-logos").innerHTML = MEMBERS.map(function(m){
   return '<div class="mini-tile'+(m[6]?" dark":"")+'" title="'+esc(m[0])+' — '+esc(m[2])+'">'+
@@ -2784,8 +2829,12 @@ filtersEl.innerHTML = decades.map(function(d,i){
     ' <span class="fcount">'+n+' photos</span></button>';
 }).join("");
 
-function renderAlbums(decade){
-  var list = ALBUMS.filter(function(a){return decade==="All"||a.decade===decade;});
+function renderAlbums(decade,query){
+  var q=(query||"").trim().toLowerCase();
+  var list = ALBUMS.filter(function(a){
+    return (decade==="All"||a.decade===decade) &&
+      (!q || (a.title+" "+a.city+" "+a.year).toLowerCase().indexOf(q)>-1);
+  });
   document.getElementById("album-grid").innerHTML = list.map(function(a){
     var cover = a.awaiting
       ? '<div class="cover tile"><span class="awaiting">Awaiting photos</span><span class="year">'+a.year+'</span></div>'
@@ -2800,6 +2849,34 @@ function renderAlbums(decade){
   });
 }
 renderAlbums("All");
+window.resetGallery=function(){
+  Array.prototype.forEach.call(filtersEl.children,function(x){
+    x.setAttribute("aria-pressed", x.getAttribute("data-decade")==="All" ? "true" : "false");
+  });
+  renderAlbums("All");
+};
+/* exact album from site search: show its decade, highlight its card
+   (visible again when the album viewer is closed) */
+window.highlightAlbum=function(id){
+  var a=ALBUMS.filter(function(x){return x.id===id;})[0] ||
+        ALBUMS.filter(function(x){return x.year===id;})[0]; if(!a) return;
+  Array.prototype.forEach.call(filtersEl.children,function(x){
+    x.setAttribute("aria-pressed", x.getAttribute("data-decade")===a.decade ? "true" : "false");
+  });
+  renderAlbums(a.decade);
+  var card=document.querySelector('.album[data-id="'+a.id+'"]');
+  if(card){ card.classList.add("search-hit");
+    window.scrollToSearchHit(card); }
+};
+window.filterAlbums=function(q){
+  Array.prototype.forEach.call(filtersEl.children,function(x){
+    x.setAttribute("aria-pressed", x.getAttribute("data-decade")==="All" ? "true" : "false");
+  });
+  renderAlbums("All",q);
+  var first=document.querySelector("#album-grid .album");
+  if(first) first.classList.add("search-hit");
+  else renderAlbums("All");
+};
 filtersEl.addEventListener("click",function(e){
   var b = e.target.closest("button"); if(!b) return;
   Array.prototype.forEach.call(filtersEl.children,function(x){x.setAttribute("aria-pressed","false");});
@@ -3859,7 +3936,7 @@ function renderPubs(cat){
     (pubCommittee ? " — "+pubCommittee : "")+
     (q?' matching "'+pubQuery+'"':"");
   document.getElementById("pub-list").innerHTML = list.map(function(p){
-    return '<div class="row prow"><img class="pub-cover" src="'+p[3]+'" alt="Cover of '+esc(p[0])+'" loading="lazy">'+
+    return '<div class="row prow" data-pub="'+esc(p[4])+'"><img class="pub-cover" src="'+p[3]+'" alt="Cover of '+esc(p[0])+'" loading="lazy">'+
       '<span class="when">'+esc(p[2])+'</span><span class="what">'+
       '<a href="'+p[4]+'" target="_blank" rel="noopener">'+esc(p[0])+' (PDF) ↗</a>'+
       '<small>'+p[5]+' pages · '+fmtSize(p[6])+' · PDF</small></span>'+
@@ -3907,6 +3984,19 @@ window.setPubQuery=function(q){
   pubQuery=q; var i=document.getElementById("pub-search"); if(i) i.value=q;
   pubCommittee="";
   markPubFilter("All"); renderPubs("All"); markPubCommFilter("");
+};
+/* exact publication from site search: filter Publications to the search
+   term (e.g. "constitution") and highlight/scroll to that document,
+   so there is no second search inside Publications */
+window.showPublication=function(file,query,title){
+  var q=(query||"").trim();
+  if(!q || title.toLowerCase().indexOf(q.toLowerCase())===-1) q=title;
+  window.setPubQuery(q);
+  var row=document.querySelector('#pub-list .row[data-pub="'+file+'"]');
+  if(!row){ window.setPubQuery(title);
+    row=document.querySelector('#pub-list .row[data-pub="'+file+'"]'); }
+  if(row){ row.classList.add("search-hit");
+    window.scrollToSearchHit(row); }
 };
 /* Committees page: a reports link on each committee card (with the
    count), so a committee's reports are one tap away. Committees with
@@ -4004,6 +4094,11 @@ function showPage(id, anchor, extra){
     var hb=document.querySelector('[data-hfilter="congresses"]');
     if(hb) hb.click();
   }
+  /* plain navigation starts unfiltered; search/data-goto handlers
+     re-apply their exact filter after showPage returns */
+  if(id==="news" && window.clearNewsFilter) window.clearNewsFilter();
+  if(id==="publication" && window.setPubQuery) window.setPubQuery("");
+  if(id==="gallery" && window.resetGallery) window.resetGallery();
   if(extra && extra.indexOf("jtab:")===0 && window.openJournalTab){
     window.openJournalTab(extra.slice(5));
   }
@@ -4031,7 +4126,7 @@ document.body.addEventListener("click",function(e){
     if(g.getAttribute("data-pubcat") && window.setPubCat) window.setPubCat(g.getAttribute("data-pubcat"));
     if(g.getAttribute("data-pubcommittee") && window.setPubCommittee) window.setPubCommittee(g.getAttribute("data-pubcommittee"));
     if(g.getAttribute("data-pubq") && window.setPubQuery) window.setPubQuery(g.getAttribute("data-pubq"));
-    if(g.getAttribute("data-album") && window.openAlbum) window.openAlbum(+g.getAttribute("data-album"));
+    if(g.getAttribute("data-album") && window.openAlbum){ if(window.highlightAlbum) window.highlightAlbum(+g.getAttribute("data-album")); window.openAlbum(+g.getAttribute("data-album")); }
   }
 });
 /* legacy paqs.net addresses work after the # — e.g. #/about-paqs, #/competency-standards */
@@ -4080,10 +4175,10 @@ routeHash();
   if(!input || !box) return;
 
   var INDEX = [];
-  function add(cat,title,sub,page,keywords,albumYear,jtab,anchor){
+  function add(cat,title,sub,page,keywords,albumYear,jtab,anchor,deep){
     INDEX.push({cat:cat,title:title,sub:sub||"",page:page,
       keys:(title+" "+(sub||"")+" "+cat+" "+(keywords||"")).toLowerCase(),
-      albumYear:albumYear||null, jtab:jtab||null, anchor:anchor||null});
+      albumYear:albumYear||null, jtab:jtab||null, anchor:anchor||null, deep:deep||null});
   }
   /* pages */
   add("Page","About PAQS — mission & history","What PAQS is, its mission, and how it began in 1994–1997","about","quantity surveying qs founded history mission signatories fremantle gold coast");
@@ -4132,14 +4227,14 @@ routeHash();
       c[0].toLowerCase().indexOf("young")>-1 ? "yqsg young qs youth next generation" : "",
       null, null, "committee-"+COMMITTEE_SLUGS[c[0]]);
   });
-  NEWS.forEach(function(n){ add("News", n.title, n.date, "news", n.text); });
-  PUBS.forEach(function(p){ add("Publication", p[0], p[1]+" · "+p[2], "publication", "pdf report newsletter"); });
+  NEWS.forEach(function(n,i){ add("News", n.title, n.date, "news", n.text, null, null, null, {kind:"news",index:i}); });
+  PUBS.forEach(function(p){ add("Publication", p[0], p[1]+" · "+p[2], "publication", "pdf report newsletter", null, null, null, {kind:"pub",file:p[4]}); });
   JOURNEY.forEach(function(j){
     add("Congress", j[0]+" — "+j[1], j[2], "journey", "congress "+j[0]+" "+j[1]);
   });
   ALBUMS.forEach(function(a){
     add("Photo album", a.title+" photos", a.city+" · "+(a.awaiting?"photos awaiting":a.count+" photos"), "gallery",
-      "photos album gallery "+a.year+" "+a.city, a.id);
+      "photos album gallery "+a.year+" "+a.city, a.id, null, null, {kind:"album",id:a.id});
   });
   OFFICERS.forEach(function(o){ add("Leadership", o[1], o[0]+" · "+o[2], "leadership","chair board"); });
   EXECUTIVES.forEach(function(e){ add("Leadership", e[1], e[0]+(e[2]?" · "+e[2]:""), "leadership","committee chair board "+e[0]); });
@@ -4191,7 +4286,7 @@ routeHash();
      ["期刊","journal"],["投稿","submit paper"],["会员","members"],["青年","young qs"],
      ["新闻","news"],["相册","gallery"],["照片","gallery"],["历史","history milestones"],
      ["联系","contact"],["关于","about"],["主席","chair"],["协会","paqs"],
-     ["简报","newsletter"],["研讨会","webinar"],["教育","education accreditation"],
+     ["简报","newsletter"],["章程","constitution"],["研讨会","webinar"],["教育","education accreditation"],
      ["研究","research"],["传讯","communication"],["中国","china"],["日本","japan"],
      ["加拿大","canada"],["泰国","thailand"],["越南","vietnam"],["缅甸","myanmar"],
      ["韩国","south korea"],["南非","south africa"],["斐济","fiji"],["文莱","brunei"],
@@ -4276,9 +4371,24 @@ routeHash();
   }
   function go(item){
     if(!item) return;
+    var q=input.value.trim();
     close(); input.blur();
-    showPage(item.page, item.anchor||null);
-    if(item.albumYear) openAlbum(item.albumYear);
+    /* deep items scroll to themselves, so no page-top/anchor scroll */
+    showPage(item.page, item.deep ? null : (item.anchor||null));
+    if(item.deep && item.deep.kind==="pub" && window.showPublication)
+      window.showPublication(item.deep.file, q, item.title);
+    else if(item.deep && item.deep.kind==="news" && window.showNewsItem)
+      window.showNewsItem(item.deep.index, item.title);
+    else if(item.deep && item.deep.kind==="album"){
+      if(window.highlightAlbum) window.highlightAlbum(item.deep.id);
+      openAlbum(item.deep.id);
+    }
+    else if(item.page==="publication" && q && window.setPubQuery)
+      window.setPubQuery(q);
+    else if(item.page==="news" && q && item.cat==="Page" && window.showNewsItem)
+      window.showNewsItem(null, q);
+    else if(item.page==="gallery" && q && item.cat==="Page" && window.filterAlbums)
+      window.filterAlbums(q);
     if(item.jtab && window.openJournalTab) window.openJournalTab(item.jtab);
   }
   input.addEventListener("input", render);
@@ -5361,6 +5471,7 @@ var ZH = {
 "Follow PAQS on LinkedIn":"在 LinkedIn 关注 PAQS",
 "Search the PAQS site":"搜索 PAQS 网站",
 "Clear search":"清除搜索","Search results":"搜索结果",
+"Show all news":"显示全部新闻",
 "PAQS highlights, 5 slides":"PAQS 精彩内容，共 5 张幻灯片",
 "Previous slide":"上一张幻灯片","Next slide":"下一张幻灯片",
 "Choose slide":"选择幻灯片",
