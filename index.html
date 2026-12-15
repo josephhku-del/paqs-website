@@ -247,7 +247,13 @@ section.block{padding:52px 0 8px}
 .roster li{display:grid;grid-template-columns:230px 1fr;gap:6px 18px;padding:10px 16px;border-top:1px solid var(--line)}
 .roster li:first-child{border-top:0}
 .roster b{color:var(--ink)}
-@media(max-width:640px){.roster li{grid-template-columns:1fr}}
+.roster.years li{grid-template-columns:76px 1fr}
+.roster.years>li>b{font-family:"Archivo";font-weight:800;color:var(--teal-d);font-size:1.02rem}
+.award-line{display:block}
+.award-line+.award-line{margin-top:3px}
+.award-line strong{color:var(--ink)}
+@media(prefers-color-scheme:dark){.roster.years>li>b{color:var(--teal)}}
+@media(max-width:640px){.roster li{grid-template-columns:1fr}.roster.years li{grid-template-columns:58px 1fr}}
 .comm-fold{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
 .comm-fold summary{font-weight:700;cursor:pointer;color:var(--ink)}
 .comm-fold p{margin:10px 0 4px}
@@ -1258,9 +1264,15 @@ details.msg::after,.comm-fold::after{content:"";display:table;clear:both}
       <p class="lede">The PAQS Board for 2026–27, elected at the Colombo Congress — with the
         portrait photographs from the current site. Where no individual portrait is
         published, an initials avatar is shown instead.</p>
+      <nav class="res-toc" aria-label="Leadership sections">
+        <a href="#" data-goto="leadership" data-anchor="leadership">Board 2026–27</a>
+        <a href="#" data-goto="leadership" data-anchor="executive-chairs">Executive &amp; committee chairs</a>
+        <a href="#" data-goto="leadership" data-anchor="past-chairmen">Past Chairmen</a>
+        <a href="#" data-goto="leadership" data-anchor="council-of-advisors">Council of Advisors</a>
+      </nav>
       <div class="people" id="officers"></div>
 
-      <h3 class="subhead">Executive &amp; committee chairs</h3>
+      <h3 class="subhead" id="executive-chairs">Executive &amp; committee chairs</h3>
       <div class="rows" id="executives"></div>
       <div class="note-box"><b>Portrait sources</b><br>
         Sr Stanley Chang and Sr Wong Kin Hoong: portraits from the SISV website
@@ -1272,11 +1284,25 @@ details.msg::after,.comm-fold::after{content:"";display:table;clear:both}
         beside a name. Member institutes are invited to supply an official
         portrait for this office-bearer.</div>
 
-      <h3 class="subhead">Past Chairmen</h3>
+      <h3 class="subhead" id="past-chairmen">Past Chairmen</h3>
       <div class="rows" id="past-chairs"></div>
       <div class="note-box"><b>Names as recorded</b><br>
         Two past-chair entries are shown under their institutes' current names —
         CCEA, China (called CECA at that time) and RISM, Malaysia (called ISM at that time).</div>
+
+      <h3 class="subhead" id="council-of-advisors">Council of Advisors</h3>
+      <p>A supplementary think-tank of seasoned campaigners who have significantly contributed to
+        PAQS — predominantly, though not exclusively, Past-Chairs of the Association. The Council
+        was set up in <b>2011</b> under Sr TT Cheung, assisted by Ong See Lian, Edward Tang,
+        Teoh Woo Sin and Gordon Cairney. <b>Gordon Cairney</b> is the current Chair.</p>
+      <div class="rows">
+        <div class="row"><span class="when">Chair</span><span class="what"><b>Gordon Cairney</b><small>Current Chair of the Council of Advisors; PAQS Chairman 2011–13 (NZIQS).</small></span></div>
+        <div class="row"><span class="when">Set up</span><span class="what"><b>2011, under Sr TT Cheung</b><small>Assisted by Ong See Lian, Edward Tang, Teoh Woo Sin and Gordon Cairney.</small></span></div>
+        <div class="row"><span class="when">Role</span><span class="what"><b>Advice when called upon</b><small>For example where an issue might conflict with the Constitution, raise a serious conflict of interest, or advantage one country's institutes over another's. It does not supplant the Executive: decisions remain with the Executive and the delegates at a duly formed General Meeting.</small></span></div>
+      </div>
+      <p class="src" style="margin-top:14px">Also listed under
+        <a href="#" data-goto="resources" data-anchor="advisors">Resources — Council of Advisors</a>.
+        Source: <a href="http://paqs.net/node/447" target="_blank" rel="noopener">paqs.net — Council of Advisors</a></p>
     </section>
   </div>
 </div>
@@ -1915,17 +1941,20 @@ details.msg::after,.comm-fold::after{content:"";display:table;clear:both}
       <section class="res-sec" id="awards">
         <h3>PAQS Awards and Honours</h3>
         <p>The PAQS Awards recognise outstanding achievement and contribution in quantity surveying
-          and cost engineering, presented at the annual congress. The Award Committee is chaired by
-          Sr Francis Leung (HKIS).</p>
+          and cost engineering. They are presented <b>each year</b> at the annual congress, so
+          recipients are listed year by year — see the annual list on the
+          <a href="#committee-award">Award Committee page</a>, from 2026 back to the first
+          PAQS Medal in 2000. The Award Committee is chaired by Sr Francis Leung (HKIS).</p>
         <div class="rows">
-          <div class="row"><span class="when">PAQS Medal</span><span class="what"><b>The highest award of the Association</b><small>For major, significant contributions to the advancement of the profession internationally. First awarded in 2000 (Mike Langley, AIQS); recent recipients include Wong Kin Hoong (SISV, 2023) and Sr Kwan Hock Hai (RISM, 2024).</small></span></div>
-          <div class="row"><span class="when">Service Excellence</span><span class="what"><b>Long and outstanding international service</b><small>2026: Shu Yu (CCEA) and Sr Stanley Chang (SISV). 2025: Dr Eugene Seah (SISV), Sr Nazir Muhamad Nor (RISM) and Sr Haji Mohammad Hanafi (PUJA).</small></span></div>
-          <div class="row"><span class="when">Academic Excellence</span><span class="what"><b>Academic performance, research and development</b><small>2026: Sr Dr Loo Siaw Chuing (Angeline) and Sr Dr Saipol Bari Abd Karim. 2024: Sr Dr Noushad Ali Naseem Ameer Ali.</small></span></div>
-          <div class="row"><span class="when">Technical Innovation</span><span class="what"><b>Innovation in technique, products, services, teaching or management</b></span></div>
-          <div class="row"><span class="when">Young QS Achievers</span><span class="what"><b>Outstanding young professionals under 35</b><small>2026: Sr Vincent Leong and Lauren Wilson.</small></span></div>
+          <div class="row"><span class="when">PAQS Medal</span><span class="what"><b>The highest award of the Association</b><small>For major, significant contributions to the advancement of the profession internationally. First awarded in 2000 (Mike Langley, AIQS); most recent recipient Sr Kwan Hock Hai (RISM, 2024).</small></span></div>
+          <div class="row"><span class="when">Service Excellence</span><span class="what"><b>Long and outstanding international service</b><small>2026: Shu Yu (CCEA) and Sr Stanley Chang (SISV).</small></span></div>
+          <div class="row"><span class="when">Academic Excellence</span><span class="what"><b>Academic performance, research and development</b><small>2026: Sr Dr Loo Siaw Chuing, Angeline (RISM) and Sr Dr Saipol Bari Abd Karim (RISM).</small></span></div>
+          <div class="row"><span class="when">Technical Innovation</span><span class="what"><b>Innovation in technique, products, services, teaching or management</b><small>2026: Andrew Brady (AIQS).</small></span></div>
+          <div class="row"><span class="when">Young QS Achievers</span><span class="what"><b>Outstanding young professionals under 35</b><small>2026: Lauren Wilson (NZIQS) and Sr Vincent Leong (SISV).</small></span></div>
         </div>
-        <p class="src" style="margin-top:14px">Full roll of recipients since 2000:
-          <a href="https://www.paqs.net/node/44" target="_blank" rel="noopener">paqs.net — PAQS Awards and Honours</a>.
+        <p class="src" style="margin-top:14px">Recipients by year:
+          <a href="#committee-award">Award Committee — annual recipients list</a> ·
+          source roll: <a href="https://www.paqs.net/node/44" target="_blank" rel="noopener">paqs.net — PAQS Awards and Honours</a>.
           Nominations are made through member institutes.</p>
       </section>
 
@@ -3197,22 +3226,101 @@ var COMMITTEE_PAGES = {
     ["assets/inline-extracted/inline-a94e733f40009cab.jpg","Sr Francis Leung, Chair of the PAQS Award Committee"]
   ],
   sections:[
-    {title:"Recent recipients, 2024–2026", body:`
-      <ul class="roster">
-        <li><b>PAQS Medal</b><span>Sr Kwan Hock Hai (RISM), 2024</span></li>
-        <li><b>Service Excellence</b><span>2026: Shu Yu (CCEA) and Sr Stanley Chang (SISV) · 2025: Dr Eugene Seah (SISV), Sr Nazir Muhamad Nor (RISM) and Sr Haji Mohammad Hanafi (PUJA)</span></li>
-        <li><b>Academic Excellence</b><span>2026: Sr Dr Loo Siaw Chuing (Angeline) and Sr Dr Saipol Bari Abd Karim · 2024: Sr Dr Noushad Ali Naseem Ameer Ali</span></li>
-        <li><b>Young QS Achievers</b><span>2026: Sr Vincent Leong and Lauren Wilson</span></li>
+    {title:"Recipients by year", body:`
+      <p>The PAQS Awards are presented <b>each year</b> at the annual congress. Recipients are
+        therefore listed year by year below, newest first — from 2026 back to the first
+        PAQS Medal in 2000. A category with no recipient in a given year is simply not shown
+        for that year.</p>
+      <ul class="roster years">
+        <li><b>2026</b><span>
+          <span class="award-line"><strong>Service Excellence</strong> — Shu Yu (CCEA); Sr Stanley Chang (SISV)</span>
+          <span class="award-line"><strong>Academic Excellence</strong> — Sr Dr Loo Siaw Chuing, Angeline (RISM); Sr Dr Saipol Bari Abd Karim (RISM)</span>
+          <span class="award-line"><strong>Technical Innovation Excellence</strong> — Andrew Brady (AIQS)</span>
+          <span class="award-line"><strong>Young Achiever</strong> — Lauren Wilson (NZIQS); Sr Vincent Leong (SISV)</span></span></li>
+        <li><b>2025</b><span>
+          <span class="award-line"><strong>Service Excellence</strong> — Dr Eugene Seah Shiu Min (SISV); Sr Nazir Muhamad Nor (RISM); Sr Haji Mohammad Hanafi (PUJA)</span>
+          <span class="award-line"><strong>Academic Excellence</strong> — Sr Dr Fara Diva Mustapa (RISM)</span>
+          <span class="award-line"><strong>Technical Innovation Excellence</strong> — Building Cost Information Services Malaysia (RISM)</span>
+          <span class="award-line"><strong>Young QS Achievers</strong> — Sr Karen Wong Shuk Yu (HKIS); Sr Muhamad Hafizuddin bin Idris (RISM)</span></span></li>
+        <li><b>2024</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Sr Kwan Hock Hai (RISM)</span>
+          <span class="award-line"><strong>Service Excellence</strong> — Quek Jin Keat (RISM); Ahmad Suhaimi bin Abul Majid (RISM); Amelia Ching Yin Fok (HKIS); Khor Tse Eng (SISV)</span>
+          <span class="award-line"><strong>Academic Excellence</strong> — Sr Dr Sandy Tang (HKIS); Noushad Ali Naseem bin Ameer Ali (NZIQS)</span>
+          <span class="award-line"><strong>Technical Innovation Excellence</strong> — Sr Sunny Choi (HKIS)</span></span></li>
+        <li><b>2023</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Wong Kin Hoong (SISV)</span>
+          <span class="award-line"><strong>Service Excellence</strong> — Colin Kin (SISV); Mohamad Shazali bin Sulaiman (RISM); Marilyn Moffatt (PAQS Secretariat)</span>
+          <span class="award-line"><strong>Academic Excellence</strong> — Danie Hoffman (ASAQS)</span></span></li>
+        <li><b>2022</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Julie Christie M. Dela Cruz (PICQS)</span>
+          <span class="award-line"><strong>Service Excellence</strong> — Wong Kin Hoong (SISV); Wong Yi Min (SISV); Wan Ainon Zuraiha W A Khalid (RISM); Katherine Thiang (PAQS Secretariat)</span></span></li>
+        <li><b>2021</b><span><span class="award-line">No recipients recorded in the published roll for this year.</span></span></li>
+        <li><b>2020</b><span><span class="award-line">No recipients recorded in the published roll for this year.</span></span></li>
+        <li><b>2019</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Xu Huiqin (CECA); Khoo Sze Boon (SISV); Sr Dr Wan Maimun Wan Abdullah (RISM)</span>
+          <span class="award-line"><strong>Service Excellence</strong> — Sr Sunny Choi (HKIS); Engr Julie Christie M. dela Cruz (PICQS)</span>
+          <span class="award-line"><strong>Academic Excellence</strong> — Prof. Anthony Mills (AIQS)</span></span></li>
+        <li><b>2018</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Sr K C Tang (HKIS); Goh Ngan Hong (SISV)</span>
+          <span class="award-line"><strong>Service Excellence</strong> — Sr Daniel Ho Chi Wai (HKIS); Sr Raymond Kam Ka Fai (HKIS); Philippa Goodman-Jones (NZIQS)</span>
+          <span class="award-line"><strong>Academic Excellence</strong> — Shinichi Hashimoto (BSIJ)</span></span></li>
+        <li><b>2017</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Gordon Cairney (NZIQS)</span>
+          <span class="award-line"><strong>Service Excellence</strong> — Sr Joseph Chong (HKIS); Bruce Glennie (NZIQS)</span></span></li>
+        <li><b>2016</b><span>
+          <span class="award-line"><strong>Service Excellence</strong> — Sr K C Tang (HKIS)</span></span></li>
+        <li><b>2015</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Dr Anita Liu (HKIS)</span>
+          <span class="award-line"><strong>Service Excellence</strong> — Wu Zuo Min (CECA)</span>
+          <span class="award-line"><strong>Academic Excellence</strong> — Prof. Yin Yi Lin (CECA)</span></span></li>
+        <li><b>2014</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Prof. Chitra Weddikkara (IQSSL); Dato' Sr Seri Md. Isahak Md Yusuf (RISM)</span>
+          <span class="award-line"><strong>Service Excellence</strong> — Khoo Sze Boon (SISV)</span></span></li>
+        <li><b>2013</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Trevor Main (AIQS)</span>
+          <span class="award-line"><strong>Service Excellence</strong> — John Granville (NZIQS); Silas Loh (SISV)</span>
+          <span class="award-line"><strong>Academic Excellence</strong> — Dr Peter Smith (AIQS)</span></span></li>
+        <li><b>2012</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Teoh Wooi Sin (SISV); Chua Siow Leng (RISM)</span>
+          <span class="award-line"><strong>Service Excellence</strong> — Dato' Seri Sr Md. Isahak Md. Yusuf (RISM)</span></span></li>
+        <li><b>2011</b><span>
+          <span class="award-line"><strong>Academic Excellence</strong> — Eugene Seah Hsin-Min (SISV); Dr Mei-Yung Leung (HKIS)</span></span></li>
+        <li><b>2010</b><span>
+          <span class="award-line"><strong>Service Excellence</strong> — Daniel Wong Hwee Boon (SISV)</span>
+          <span class="award-line"><strong>Academic Excellence</strong> — Dr Florence Ling (SISV)</span></span></li>
+        <li><b>2009</b><span>
+          <span class="award-line"><strong>Service Excellence</strong> — Eddie Wong (RISM); Kenta Fukagawa (BSIJ)</span>
+          <span class="award-line"><strong>Technical Innovation Excellence</strong> — John Lowry (AIQS)</span></span></li>
+        <li><b>2008</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Takayoshi Sato (BSIJ)</span>
+          <span class="award-line"><strong>Service Excellence</strong> — Goh Ngan Hong (SISV); Gordon Cairney (NZIQS)</span>
+          <span class="award-line"><strong>Technical Innovation Excellence</strong> — Eugene Seah (SISV)</span></span></li>
+        <li><b>2007</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Ong See Lian (RISM)</span>
+          <span class="award-line"><strong>Service Excellence</strong> — Robert Little (AIQS); Kwan Hock Hai (RISM); Chua Siow Leng (RISM)</span>
+          <span class="award-line"><strong>Academic Excellence</strong> — Dr Paul Ho (HKIS); Seah Kwee Yong (SISV)</span></span></li>
+        <li><b>2006</b><span>
+          <span class="award-line"><strong>Service Excellence</strong> — Dato Mohamed bin Gading (RISM); Ma Guizhi (CECA)</span></span></li>
+        <li><b>2005</b><span><span class="award-line">No recipients recorded in the published roll for this year.</span></span></li>
+        <li><b>2004</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — TT Cheung (HKIS)</span>
+          <span class="award-line"><strong>Service Excellence</strong> — Dr Peter Smith (AIQS); Kouichi Noro (BSIJ)</span></span></li>
+        <li><b>2003</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Peter Beddek (NZIQS)</span>
+          <span class="award-line"><strong>Service Excellence</strong> — Ellen Lau (HKIS)</span></span></li>
+        <li><b>2002</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Edward Tang (SISV)</span>
+          <span class="award-line"><strong>Service Excellence</strong> — Terry Sanders (AIQS)</span></span></li>
+        <li><b>2001</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Prof. Dennis Lennard (AIQS)</span>
+          <span class="award-line"><strong>Academic Excellence</strong> — Dr Anita Lui (HKIS)</span>
+          <span class="award-line"><strong>Technical Innovation Excellence</strong> — John Hemmett (AIQS)</span></span></li>
+        <li><b>2000</b><span>
+          <span class="award-line"><strong>PAQS Medal</strong> — Mike Langley (AIQS)</span></span></li>
       </ul>
-      <p>Full roll of recipients since 2000 is kept under <a href="#" data-goto="resources" data-anchor="awards">Awards &amp; honours</a>. Nominations are made through member institutes.</p>
+      <p>Nominations are made through member institutes. Award categories and descriptions are
+        also kept under <a href="#" data-goto="resources" data-anchor="awards">Awards &amp; honours</a>.</p>
       <p><b>Member honour, 2026:</b> PAQS Newsletter 2026 Issue 2 congratulates Prof. Anthony Mills, PAQS Immediate Past Chair (Chair 2023–2025), on being conferred AIQS Life Fellowship — the Australian Institute of Quantity Surveyors’ highest honour, by unanimous vote of the AIQS Board.</p>`},
-    {title:"PAQS Awards 2023 recipients", body:`
-      <p>Celebrating the Remarkable Achievements of PAQS Awards 2023 Recipients!</p>
-      <ul class="roster">
-        <li><b>PAQS Medal Award</b><span>Wong Kin Hoong (SISV)</span></li>
-        <li><b>PAQS Academic Excellence</b><span>Danie Hoffman (ASAQS)</span></li>
-        <li><b>PAQS Service Excellence Award</b><span>Colin Kin (SISV), Mohamad Shazali Bin Sulaiman (RISM), Marilyn Moffatt (NZIQS)</span></li>
-      </ul>`},
     {title:"Award types", body:`
       <ul>
         <li><b>PAQS Medal</b> — exceptional contributions on an international scale.</li>
@@ -3223,7 +3331,7 @@ var COMMITTEE_PAGES = {
       </ul>
 `}
   ],
-  source:"No dedicated Award Committee page existed on paqs.net (checked 14 December 2026). Chair from Leadership (node/31); recipients and award types kept from “PAQS Awards 2023 Recipients” (node/335)."
+  source:"No dedicated Award Committee page existed on paqs.net (checked 14 December 2026). Chair from Leadership (node/31); recipients by year from the published roll at PAQS Awards and Honours (node/44, checked 15 December 2026), with the 2026 list as supplied; award types kept from “PAQS Awards 2023 Recipients” (node/335)."
 },
 "iwata":{
   name:"IWATA Foundation",
@@ -3863,6 +3971,7 @@ routeHash();
   add("Resource","How can a QS help you?","What quantity surveyors do, and the titles they work under","resources","qs help services cost manager estimator scheduler",null,null,"qs-help");
   add("Resource","PAQS Awards and Honours","PAQS Medal, Service, Academic, Technical Innovation and Young Achiever awards","resources","awards medal honours recipients gala francis leung",null,null,"awards");
   add("Resource","Council of Advisors","Past-chairs' think-tank, chaired by Gordon Cairney","resources","advisors council tt cheung gordon cairney",null,null,"advisors");
+  add("Leadership","Council of Advisors","Past-chairs' think-tank, chaired by Gordon Cairney","leadership","advisors council tt cheung gordon cairney past chairmen",null,null,"council-of-advisors");
   add("Resource","PAQS–Iwata Foundation","Travelling scholarship — one major award for a young QS","resources","iwata scholarship award young travelling",null,null,"iwata");
   add("Programme","KL Pact 2.0","PAQS co-operation programme led by Sr Kwan Hock Hai","resources","kl pact co-operation kwan hock hai",null,null,"kl-pact");
   add("Resource","Competency Standards","Minimum competency expected of PAQS institute members","resources","competency standards accreditation basic core specialist",null,null,"competency-standards");
@@ -5097,7 +5206,7 @@ var ZH = {
 "Wong Yi Min — PAQS–IWATA 2016 award recipient":"Wong Yi Min — PAQS–IWATA 2016 大奖得主","The long view":"长远展望",
 "Mandate & responsibilities":"职责与任务","Official publications":"官方刊物","Committee members":"委员会成员",
 "Meetings":"会议","Annual submissions — country reports":"年度提交 — 国家/地区报告","Members 2026":"2026 年成员",
-"PAQS Awards 2023 recipients":"2023 年 PAQS 奖项得主","Award types":"奖项类别",
+"PAQS Awards 2023 recipients":"2023 年 PAQS 奖项得主","Award types":"奖项类别","Recipients by year":"历届得主（按年份）","Service Excellence":"卓越服务奖","Academic Excellence":"卓越学术奖","Technical Innovation Excellence":"卓越技术创新奖","Technical Innovation":"技术创新奖","Young QS Achievers":"青年工料测量师成就奖","Young Achiever":"青年成就奖","PAQS Medal":"PAQS 奖章","Board 2026–27":"2026–27 年度理事会","No recipients recorded in the published roll for this year.":"该年度在已公布名单中未有记录。","Chair":"主席","Set up":"成立","Role":"角色","Advice when called upon":"应邀提供意见","Current Chair of the Council of Advisors; PAQS Chairman 2011–13 (NZIQS).":"顾问委员会现任主席；PAQS 2011–13 年度主席（NZIQS）。","2011, under Sr TT Cheung":"2011 年，由 Sr TT Cheung 领导成立","Assisted by Ong See Lian, Edward Tang, Teoh Woo Sin and Gordon Cairney.":"由 Ong See Lian、Edward Tang、Teoh Woo Sin 及 Gordon Cairney 协助。",
 "About the scholarship":"关于奖学金","Scholarship awardees":"奖学金得主","Source & updating this page":"来源及本页更新",
 "Member institute names, logos and addresses.":"会员机构名称、标志及地址。",
 "Read more →":"阅读更多 →",
