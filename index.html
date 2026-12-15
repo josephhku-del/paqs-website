@@ -999,7 +999,6 @@ details.msg::after,.comm-fold::after{content:"";display:table;clear:both}
       <button data-page="leadership">Leadership</button>
       <button data-page="members">Members</button>
       <button data-page="committees">Committees</button>
-      <button data-goto="resources" data-anchor="kl-pact">KL Pact 2.0</button>
       <button data-page="news">News</button>
       <button data-page="publication">Publication</button>
       <button data-page="resources">Resources</button>
@@ -1420,6 +1419,14 @@ details.msg::after,.comm-fold::after{content:"";display:table;clear:both}
           <p>For quantity surveyors aged 40 and under. The first Young QS programme runs
             alongside the Singapore congress in 2010, and the travelling programme has
             accompanied every congress since.</p></div></li>
+        <li class="ms"><span class="ms-yr">2009</span><span class="ms-dot" aria-hidden="true"></span>
+          <div class="ms-body"><span class="ms-cat">Global co-operation</span>
+          <h3>KL Pact declaration signed — Kuala Lumpur</h3>
+          <p>The KL Pact declaration is signed in August 2009 at the 13th PAQS Congress
+            in Kuala Lumpur, by PAQS with RICS, CEEC, AAQS, FIG, CASLE and ICEC — for
+            global recognition of the profession, mutual co-operation, mutual
+            recognition of qualifications, competence standards and best practices, and
+            a standard code of product classification.</p></div></li>
         <li class="ms"><span class="ms-yr">2014</span><span class="ms-dot" aria-hidden="true"></span>
           <div class="ms-body"><span class="ms-cat">Partnership</span>
           <h3>PAQS–ICEC co-operation memorandum</h3>
@@ -1979,8 +1986,7 @@ details.msg::after,.comm-fold::after{content:"";display:table;clear:both}
           eighties and nineties. It makes one major award — its travelling scholarship
           brings a young QS to the annual congress with airfares, registration and
           accommodation. The IWATA Foundation is chaired by
-          Sr Kwan Hock Hai (RISM). KL Pact 2.0 is a separate programme — see
-          <a href="#" data-goto="resources" data-anchor="kl-pact">KL Pact 2.0</a>.</p>
+          Sr Kwan Hock Hai (RISM).</p>
         <div class="rows">
           <div class="row"><span class="when">2026</span><span class="what"><b>W.M.P.M. Bandara (IQSSL)</b><small>As the host nation was Sri Lanka, an alternative award was made instead of travel.</small></span></div>
           <div class="row"><span class="when">2025</span><span class="what"><b>Wong Ka Wai, Alvis</b></span></div>
@@ -1988,15 +1994,6 @@ details.msg::after,.comm-fold::after{content:"";display:table;clear:both}
           <div class="row"><span class="when">2018</span><span class="what"><b>“Are green buildings truly green and for how long?”</b><small>Award paper, in <a href="#" data-goto="publication" data-pubq="IWATA">Publications</a>.</small></span></div>
         </div>
         <p class="src" style="margin-top:14px">Source: <a href="https://www.paqs.net/node/202" target="_blank" rel="noopener">paqs.net — PAQS–Iwata Foundation Travelling Scholarship</a></p>
-      </section>
-
-      <section class="res-sec" id="kl-pact">
-        <h3>KL Pact 2.0</h3>
-        <p>KL Pact 2.0 is a PAQS co-operation programme, separate from the
-          IWATA Foundation travelling scholarship. It is led by
-          <b>Sr Kwan Hock Hai (RISM)</b>, as listed on the Leadership page.</p>
-        <p><a class="btn" href="#" data-goto="leadership" style="background:var(--chip);color:var(--teal-d)">Leadership</a>
-          <a class="btn" href="#committee-iwata" style="background:var(--chip);color:var(--teal-d)">IWATA Foundation</a></p>
       </section>
 
       <section class="res-sec" id="competency-standards">
@@ -3322,7 +3319,7 @@ var COMMITTEE_PAGES = {
 "iwata":{
   name:"IWATA Foundation",
   chair:"Chair: Sr Kwan Hock Hai (RISM)",
-  intro:["The IWATA Foundation makes one major award — the PAQS travelling scholarship for a young quantity surveyor — and is chaired by Sr Kwan Hock Hai (RISM). The substantive original page is the PAQS–Iwata Foundation Travelling Scholarship, kept in full below. KL Pact 2.0 is a separate programme — see the KL Pact 2.0 item in the main menu."],
+  intro:["The IWATA Foundation makes one major award — the PAQS travelling scholarship for a young quantity surveyor — and is chaired by Sr Kwan Hock Hai (RISM). The substantive original page is the PAQS–Iwata Foundation Travelling Scholarship, kept in full below."],
   photos:[
     ["assets/inline-extracted/inline-f2b8f02ee64bfccc.png","Mr Toshiyuki Iwata (1914–2014)"],
     ["assets/inline-extracted/inline-55454d433efdb46c.jpg","Orquiola, Rolan Simon Crisvir M. — 2023 award recipient"],
@@ -3959,7 +3956,7 @@ routeHash();
   add("Resource","Council of Advisors","Past-chairs' think-tank, chaired by Gordon Cairney","resources","advisors council tt cheung gordon cairney",null,null,"advisors");
   add("Leadership","Council of Advisors","Past-chairs' think-tank, chaired by Gordon Cairney","leadership","advisors council tt cheung gordon cairney past chairmen",null,null,"council-of-advisors");
   add("Resource","PAQS–Iwata Foundation","Travelling scholarship — one major award for a young QS","resources","iwata scholarship award young travelling",null,null,"iwata");
-  add("Programme","KL Pact 2.0","PAQS co-operation programme led by Sr Kwan Hock Hai","resources","kl pact co-operation kwan hock hai",null,null,"kl-pact");
+  add("History","KL Pact Declaration (2009)","Signed at the 13th PAQS Congress in Kuala Lumpur","journey","kl pact declaration 2009 kuala lumpur rics ceec aaqs fig casle icec",null,null,"history");
   add("Resource","Competency Standards","Minimum competency expected of PAQS institute members","resources","competency standards accreditation basic core specialist",null,null,"competency-standards");
   add("Resource","Minimum Conditions of Membership","How institutes join PAQS; constitution and application","resources","join membership conditions application constitution associate",null,null,"minimum-conditions");
   add("Resource","Businesses Register","Register of QS firms in the region; Members Directory 2020","resources","business register firms directory companies",null,null,"businesses-register");
@@ -4742,10 +4739,7 @@ var ZH = {
 "Award Committee Chair":"奖项委员会主席","Award Committee":"奖项委员会",
 "Committee page":"委员会页面",
 "The PAQS–IWATA travelling scholarship — one major award for a young QS.":"PAQS–IWATA 旅行奖学金 — 青年工料测量师的一项大奖。",
-"The IWATA Foundation makes one major award — the PAQS travelling scholarship for a young quantity surveyor — and is chaired by Sr Kwan Hock Hai (RISM). The substantive original page is the PAQS–Iwata Foundation Travelling Scholarship, kept in full below. KL Pact 2.0 is a separate programme — see the KL Pact 2.0 item in the main menu.":"IWATA 基金会颁发一项大奖 — PAQS 青年工料测量师旅行奖学金 — 由 Sr Kwan Hock Hai（RISM）担任主席。原网站的主要页面为 PAQS–Iwata Foundation Travelling Scholarship，全文保留如下。KL Pact 2.0 为独立项目 — 见主菜单的 KL Pact 2.0 项。",
-"KL Pact 2.0 is a PAQS co-operation programme, separate from the":"KL Pact 2.0 是 PAQS 的合作项目，与",
-"IWATA Foundation travelling scholarship. It is led by":"IWATA 基金会旅行奖学金相互独立。由",
-", as listed on the Leadership page.":"负责（见领导层页面）。",
+"The IWATA Foundation makes one major award — the PAQS travelling scholarship for a young quantity surveyor — and is chaired by Sr Kwan Hock Hai (RISM). The substantive original page is the PAQS–Iwata Foundation Travelling Scholarship, kept in full below.":"IWATA 基金会颁发一项大奖 — PAQS 青年工料测量师旅行奖学金 — 由 Sr Kwan Hock Hai（RISM）担任主席。原网站的主要页面为 PAQS–Iwata Foundation Travelling Scholarship，全文保留如下。",
 
 "Young QS Programme participants, Jakarta 2025":"青年工料测量师项目参加者，雅加达 2025",
 "2010 Singapore YQSG Programme — archive photograph":"2010 新加坡 YQSG 项目 — 档案照片",
@@ -4852,6 +4846,9 @@ var ZH = {
 "The IWATA Foundation connection becomes part of PAQS life — today it makes one major award, the PAQS–IWATA travelling scholarship for a young quantity surveyor from the member institutes.":"与 IWATA 基金会的联系成为 PAQS 的一部分 — 如今它颁发一项大奖，即 PAQS–IWATA 青年工料测量师旅行奖学金，得主来自各会员机构。",
 "Young QS Group (YQSG) formally begins":"青年工料测量师组（YQSG）正式成立",
 "For quantity surveyors aged 40 and under. The first Young QS programme runs alongside the Singapore congress in 2010, and the travelling programme has accompanied every congress since.":"面向 40 岁及以下的工料测量师。首个青年工料测量师项目于 2010 年随新加坡大会举行，此后这一交流项目伴随每一届大会。",
+"Global co-operation":"全球合作",
+"KL Pact declaration signed — Kuala Lumpur":"《吉隆坡公约》签署 — 吉隆坡",
+"The KL Pact declaration is signed in August 2009 at the 13th PAQS Congress in Kuala Lumpur, by PAQS with RICS, CEEC, AAQS, FIG, CASLE and ICEC — for global recognition of the profession, mutual co-operation, mutual recognition of qualifications, competence standards and best practices, and a standard code of product classification.":"2009 年 8 月，在吉隆坡举行的第 13 届 PAQS 大会上，PAQS 与 RICS、CEEC、AAQS、FIG、CASLE 及 ICEC 共同签署《吉隆坡公约》（KL Pact）宣言 — 旨在推动本专业的全球认可、相互合作、资格互认、能力标准与最佳实务，以及统一的产品分类标准。",
 "Partnership":"伙伴关系",
 "PAQS–ICEC co-operation memorandum":"PAQS–ICEC 合作备忘录",
 "Signed at the Hong Kong congress, formalising co-operation with the International Cost Engineering Council — the partnership behind the joint world congress returning to Hong Kong in 2028.":"于香港大会上签署，正式确立与国际成本工程理事会（ICEC）的合作 — 这正是 2028 年世界联合大会重返香港背后的伙伴关系。",
