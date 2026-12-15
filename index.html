@@ -1535,7 +1535,7 @@ details.msg::after,.comm-fold::after{content:"";display:table;clear:both}
       <p class="lede">Congress proceedings, committee reports, newsletters and webinar handouts —
         newest first, each with its cover, page count and file size. Every PDF below is
         hosted here, migrated from paqs.net.</p>
-      <p class="count-line">125 PDFs migrated · 3,087 pages</p>
+      <p class="count-line">120 PDFs listed · 3,073 pages</p>
       <form class="paper-search" id="pub-search-form" role="search">
         <input id="pub-search" type="search" placeholder="Paper search — title, category or year, e.g. BIM, cost, 2017" aria-label="Search publications">
       </form>
@@ -1544,7 +1544,7 @@ details.msg::after,.comm-fold::after{content:"";display:table;clear:both}
       <div class="pub-comm-filter">
         <span class="pub-comm-label">Committee reports by committee</span>
         <div class="filters" id="pub-comm-filters" role="group" aria-label="Filter committee reports by committee"></div>
-        <p class="pub-comm-note">Committees with no reports filed under Committee Reports yet are not listed.</p>
+        <p class="pub-comm-note">Only public country reports and newsletters are listed here; board reports are summarised on each committee page, not uploaded.</p>
       </div>
       <div class="rows" id="pub-list"></div>
 
@@ -1552,7 +1552,8 @@ details.msg::after,.comm-fold::after{content:"";display:table;clear:both}
       <p class="lede" style="margin-bottom:16px">Early PAQS newsletters from the archive, as PDF.</p>
       <div class="hist-grid" id="historic-news"></div>
       <div class="note-box"><b>Archive</b><br>
-        All 125 PDFs that had a file on paqs.net are migrated above. A further 12 catalogue
+        120 PDFs are listed above. Committee board reports are not published as downloads —
+        each committee page carries a public summary instead. A further 12 catalogue
         entries had no file link on the old site, so there was nothing to migrate yet:
         <details class="nofile"><summary>12 entries with no file on the old site</summary>
         <ul>
@@ -2033,9 +2034,9 @@ details.msg::after,.comm-fold::after{content:"";display:table;clear:both}
           through to the 2026 proposal for a PAQS professional standard for AI in quantity surveying.</p>
         <div class="rows">
           <div class="row"><span class="when">2016</span><span class="what"><a href="assets/publications/077-bim-in-surveying-practices.pdf" target="_blank" rel="noopener"><b>BIM in Surveying Practices</b> (PDF) ↗</a><small>Leung &amp; Chan — 20th PAQS Congress research across twelve PAQS countries.</small></span></div>
-          <div class="row"><span class="when">2019–2022</span><span class="what"><b>BIM Committee reports to the Board</b><small>Kuching 2019 and 2022 reports, in Publications.</small></span><span class="cat"><a href="#" data-goto="publication" data-pubq="BIM">Open</a></span></div>
+          <div class="row"><span class="when">2019–2022</span><span class="what"><b>BIM Committee board reports</b><small>Kuching 2019 and Singapore 2022 — not published as downloads; see the committee page summary.</small></span><span class="cat"><a href="#committee-digitalisation">Summary</a></span></div>
           <div class="row"><span class="when">2023</span><span class="what"><b>Performance of Digitalized Tools in Quantity Surveying Practices</b><small>Leung &amp; Chan, PAQS Congress 2023.</small></span><span class="cat"><a href="#" data-goto="publication" data-pubq="Digitalized">Open</a></span></div>
-          <div class="row"><span class="when">2025–2026</span><span class="what"><b>Digitalisation Committee reports</b><small>Including the 2026 AI-in-QS standard proposal.</small></span><span class="cat"><a href="#" data-goto="publication" data-pubq="Digitalisation">Open</a></span></div>
+          <div class="row"><span class="when">2025–2026</span><span class="what"><b>Digitalisation Committee — 2026 update</b><small>Including the 2026 AI-in-QS standard proposal, summarised on the committee page.</small></span><span class="cat"><a href="#committee-digitalisation">Summary</a></span></div>
         </div>
         <form class="paper-search" id="bim-search-form" role="search">
           <input id="bim-search" type="search" value="BIM" aria-label="Search BIM and digitalisation papers">
@@ -2048,7 +2049,7 @@ details.msg::after,.comm-fold::after{content:"";display:table;clear:both}
         <h3>Congress Paper Library &amp; Paper Search</h3>
         <p>37 congress proceedings and paper collections are migrated in Publications, from the
           3rd Congress proceedings (1999) to the 969-page Colombo 2026 proceedings. Search all
-          125 migrated PDFs by title, category or year:</p>
+          120 listed PDFs by title, category or year:</p>
         <form class="paper-search" id="paper-search-form" role="search">
           <input id="paper-search" type="search" placeholder="e.g. BIM, cost audit, sustainability, 2017" aria-label="Search congress papers and publications">
           <button class="btn primary" type="submit">Search papers</button>
@@ -3155,7 +3156,7 @@ var COMMITTEE_PAGES = {
     {title:"Annual submissions — country reports", body:`
       <p>Official 2026 sustainability reports submitted by PAQS member bodies, with earlier country-report archives retained for reference. Report PDFs are filed under Committee Reports in Publications.</p>
       <ul>
-        <li><b>Committee Board Reports, 2026</b> — “PAQS Sustainability Committee Report (To Board)”, dated 22 August 2026. Summarizes 3 CPD webinars, meeting attendance of 11 member bodies, resolutions on the PAQS Cost and Carbon Toolkit research, and new office bearers.</li>
+        <li><b>2026 committee update</b> — summarised on this page from the committee’s 22 August 2026 board report (the report itself is not published): 3 CPD webinars, meeting attendance of 11 member bodies, resolutions on the PAQS Cost and Carbon Toolkit research, and new office bearers.</li>
         <li><b>South Africa (ASAQS), 2026</b> — “PAQS Sustainability Committee Report 2026”, submitted by the Association of South African Quantity Surveyors.</li>
         <li><b>Sri Lanka (IQSSL), 2026</b> — “PAQS 2026 Sustainability Report”, official 2026 PAQS Congress sustainability report submitted by the Institute of Quantity Surveyors Sri Lanka.</li>
         <li><b>Philippines (PICQS), 2026</b> — “PICQS Report: Sustainability in Action — Live Projects and Emerging Developments in the Philippines”. The report profiles eight live projects across decarbonisation, circularity, and restoration.</li>
@@ -3432,12 +3433,10 @@ document.getElementById("past-chairs").innerHTML = PAST_CHAIRS.map(function(c){
     '<span class="cat">'+esc(c[2])+'</span></div>';
 }).join("");
 
-/* publications: all 125 PDFs migrated from paqs.net (assets/migration-manifest.json) */
+/* publications: 120 public PDFs listed; committee board reports are
+   deliberately not uploaded — committee pages carry public summaries */
 var PUBS = [
   ["PAQS CONGRESS 2026 BOOKLET", "Others", "7 Sep 2026", "assets/publications/covers/001-paqs-congress-2026-booklet.jpg", "assets/publications/001-paqs-congress-2026-booklet.pdf", 106, 12316565],
-  ["YQSG Report 2026", "Committee Reports", "30 Aug 2026", "assets/publications/covers/002-yqsg-report-2026.jpg", "assets/publications/002-yqsg-report-2026.pdf", 6, 215346],
-  ["2026 PAQS Digitalisation Committee Report", "Committee Reports", "30 Aug 2026", "assets/publications/covers/003-2026-paqs-digitalisation-committee-report.jpg", "assets/publications/003-2026-paqs-digitalisation-committee-report.pdf", 2, 40053],
-  ["2026 PAQS sustainability committee report", "Committee Reports", "28 Aug 2026", "assets/publications/covers/004-2026-paqs-sustainability-committee-report.jpg", "assets/publications/004-2026-paqs-sustainability-committee-report.pdf", 2, 82607],
   ["PAQS 2026 Congress Proceedings", "PAQS Congress Papers Library", "27 Aug 2026", "assets/publications/covers/005-paqs-2026-congress-proceedings.jpg", "assets/publications/005-paqs-2026-congress-proceedings.pdf", 969, 9242478],
   ["IQSSL Presentation - PAQS Congress 2026 - Sustainability Committee", "Committee Reports", "22 Aug 2026", "assets/publications/covers/006-iqssl-presentation-paqs-congress-2026-sustainability-committee.jpg", "assets/publications/006-iqssl-presentation-paqs-congress-2026-sustainability-committee.pdf", 20, 1423663],
   ["PAQS 2026 Sustainability Report from IQSSL", "Committee Reports", "22 Aug 2026", "assets/publications/covers/007-paqs-2026-sustainability-report-from-iqssl.jpg", "assets/publications/007-paqs-2026-sustainability-report-from-iqssl.pdf", 28, 2610424],
@@ -3484,7 +3483,6 @@ var PUBS = [
   ["PAQS Newsletter 2001", "PAQS Newsletter", "23 Jul 2023", "assets/publications/covers/049-paqs-newsletter-2001.jpg", "assets/publications/049-paqs-newsletter-2001.pdf", 16, 994823],
   ["PAQS Accredited Qualifications (Updated Aug 2025)", "Others", "28 Dec 2022", "assets/publications/covers/050-paqs-accredited-qualifications-updated-aug-2025.jpg", "assets/publications/050-paqs-accredited-qualifications-updated-aug-2025.pdf", 3, 146921],
   ["PICQS Sustainability Report for 2022", "Committee Reports", "15 Sep 2022", "assets/publications/covers/051-picqs-sustainability-report-for-2022.jpg", "assets/publications/051-picqs-sustainability-report-for-2022.pdf", 4, 594637],
-  ["BIM Committee Report 2022 to Board", "Committee Reports", "14 Sep 2022", "assets/publications/covers/052-bim-committee-report-2022-to-board.jpg", "assets/publications/052-bim-committee-report-2022-to-board.pdf", 2, 70851],
   ["report from HKIS relating to the green building development in Hong Kong", "Committee Reports", "31 Aug 2022", "assets/publications/covers/053-report-from-hkis-relating-to-the-green-building-development-in-hong-ko.jpg", "assets/publications/053-report-from-hkis-relating-to-the-green-building-development-in-hong-ko.pdf", 3, 165944],
   ["SISV Sustainability report 2022", "Committee Reports", "31 Aug 2022", "assets/publications/covers/054-sisv-sustainability-report-2022.jpg", "assets/publications/054-sisv-sustainability-report-2022.pdf", 7, 202933],
   ["PAQS Sustainability Committee (HKIS) - HK annual report (2021)", "Committee Reports", "10 Nov 2021", "assets/publications/covers/055-paqs-sustainability-committee-hkis-hk-annual-report-2021.jpg", "assets/publications/055-paqs-sustainability-committee-hkis-hk-annual-report-2021.pdf", 4, 487162],
@@ -3508,7 +3506,6 @@ var PUBS = [
   ["YQSG Newsletter 2011", "PAQS Newsletter", "14 Aug 2020", "assets/publications/covers/073-yqsg-newsletter-2011.jpg", "assets/publications/073-yqsg-newsletter-2011.pdf", 14, 2089595],
   ["YQSG Newsletter 2013", "PAQS Newsletter", "14 Aug 2020", "assets/publications/covers/074-yqsg-newsletter-2013.jpg", "assets/publications/074-yqsg-newsletter-2013.pdf", 32, 3732042],
   ["3rd PAQS Congress Proceedings 26-28 Aug 1999 (Quantity Surveying in the New Millennium)", "PAQS Congress Papers Library", "14 Aug 2020", "assets/publications/covers/075-3rd-paqs-congress-proceedings-26-28-aug-1999-quantity-surveying-in-the.jpg", "assets/publications/075-3rd-paqs-congress-proceedings-26-28-aug-1999-quantity-surveying-in-the.pdf", 229, 15747848],
-  ["PAQS Conference 2019, Kuching, Malaysia - Report on BIM Committee", "Committee Reports", "13 Aug 2020", "assets/publications/covers/076-paqs-conference-2019-kuching-malaysia-report-on-bim-committee.jpg", "assets/publications/076-paqs-conference-2019-kuching-malaysia-report-on-bim-committee.pdf", 2, 75446],
   ["BIM in Surveying Practices", "Research Reports", "7 Aug 2020", "assets/publications/covers/077-bim-in-surveying-practices.jpg", "assets/publications/077-bim-in-surveying-practices.pdf", 14, 1157611],
   ["Motivational Factors and Benefits of Green Building Developments", "Research Reports", "7 Aug 2020", "assets/publications/covers/078-motivational-factors-and-benefits-of-green-building-developments.jpg", "assets/publications/078-motivational-factors-and-benefits-of-green-building-developments.pdf", 42, 3288469],
   ["COMPETENCY STANDARDS FOR QUANTITY SURVEYORS IN THE ASIA-PACIFIC REGION", "Competency Standards", "9 May 2019", "assets/publications/covers/079-competency-standards-for-quantity-surveyors-in-the-asia-pacific-region.jpg", "assets/publications/079-competency-standards-for-quantity-surveyors-in-the-asia-pacific-region.pdf", 16, 271915],
@@ -3686,7 +3683,7 @@ Array.prototype.forEach.call(document.querySelectorAll("#comm-grid .comm"),funct
     el.textContent="Reports in Publications ("+n+") \u2192";
   } else {
     el.className="comm-no-reports";
-    el.textContent="No reports filed under Committee Reports yet";
+    el.textContent="Public summary on the committee page";
   }
   card.appendChild(el);
 });
@@ -3873,7 +3870,7 @@ routeHash();
   add("Resource","Businesses Register","Register of QS firms in the region; Members Directory 2020","resources","business register firms directory companies",null,null,"businesses-register");
   add("Resource","International Cost Summary","Construction cost per m2 by country and building type","resources","cost summary international rates per m2 research",null,null,"cost-summary");
   add("Resource","BIM Repository — Digitalisation","BIM research, reports and digital practice papers","resources","bim repository digital twin digitalisation ai",null,null,"bim-repository");
-  add("Resource","Congress Paper Library & Paper Search","Search 125 migrated PDFs and congress proceedings","resources","paper search library proceedings congress papers",null,null,"paper-library");
+  add("Resource","Congress Paper Library & Paper Search","Search 120 listed PDFs and congress proceedings","resources","paper search library proceedings congress papers",null,null,"paper-library");
   add("Resource","Yearly Webinar archive","Webinar sessions and handouts by year","resources","webinar archive yearly handouts cpd",null,null,"webinars");
   add("Resource","Annual Calendar","Congresses, webinars, newsletters and deadlines","resources","calendar annual dates congress qingdao hong kong",null,null,"annual-calendar");
   add("Resource","YQSG chair messages","Chairperson’s Message from Lauren Wilson (December 2026) and messages from Young QS Group chairs since 2009","resources","yqsg young chair chairman chairperson message lauren wilson kia ora nga mihi karen wong",null,null,"yqsg-messages");
@@ -4885,16 +4882,16 @@ var ZH = {
 "Country sustainability reports from member institutes and the AI-enhanced PAQS Cost and Carbon Toolkit. Latest meeting: Colombo, 22 August 2026, with 11 member bodies represented.":"各会员机构的国家可持续发展报告，以及人工智能增强的 PAQS 成本与碳工具包。最近一次会议：2026 年 8 月 22 日于科伦坡举行，11 个会员机构派代表出席。",
 /* publications */
 "Congress proceedings, committee reports, newsletters and webinar handouts — newest first, each with its cover, page count and file size. Every PDF below is hosted here, migrated from paqs.net.":"会议论文集、委员会报告、简报及网络研讨会讲义 — 按时间由新至旧排列，每项附封面、页数及档案大小。以下每个 PDF 均已自 paqs.net 迁移至本站。",
-"125 PDFs migrated · 3,087 pages":"已迁移 125 个 PDF · 共 3,087 页",
-"All 125 PDFs that had a file on paqs.net are migrated above. A further 12 catalogue entries had no file link on the old site, so there was nothing to migrate yet:":"paqs.net 上附有档案的 125 个 PDF 已全部迁移至上方。另有 12 个目录条目在旧站没有档案链接，因此暂无档案可迁移：",
+"120 PDFs listed · 3,073 pages":"已列出 120 个 PDF · 共 3,073 页",
+"120 PDFs are listed above. Committee board reports are not published as downloads — each committee page carries a public summary instead. A further 12 catalogue entries had no file link on the old site, so there was nothing to migrate yet:":"上方已列出 120 个 PDF。委员会向董事局提交的报告不公开下载 — 各委员会页面改为刊载公开摘要。另有 12 个目录条目在旧站没有档案链接，因此暂无档案可迁移：",
 "12 entries with no file on the old site":"旧站无档案的 12 个条目",
 "Committee Reports":"委员会报告","PAQS Newsletter":"PAQS 简报",
 "Committee reports by committee":"按委员会筛选委员会报告",
 "All committees":"所有委员会",
-"Committees with no reports filed under Committee Reports yet are not listed.":"尚未在“委员会报告”类别下提交报告的委员会未列出。",
+"Only public country reports and newsletters are listed here; board reports are summarised on each committee page, not uploaded.":"此处只列出公开的国家/地区报告及简报；向董事局提交的报告不予上传，改在各委员会页面刊载摘要。",
 "Looking for a committee report?":"寻找委员会报告？",
 "Browse all committee reports in Publications →":"在出版物中浏览所有委员会报告 →",
-"No reports filed under Committee Reports yet":"尚未在“委员会报告”下提交报告",
+"Public summary on the committee page":"公开摘要见委员会页面",
 "Cover of The Pacific Association of Quantity Surveyors 20th Anniversary Commemorative Book":"《亚太工料测量师协会 20 周年纪念册》封面",
 "Cover of PAQS 2015–2025, the PAQS 30th Anniversary Commemorative Book":"《PAQS 2015–2025 — PAQS 30 周年纪念册》封面",
 "PAQS Congress Papers Library":"PAQS 大会论文库","Webinar Handouts/ Presentation Files":"网络研讨会讲义／演示文件",
@@ -4905,7 +4902,6 @@ var ZH = {
 "Historic newsletters":"历史简报",
 "Early PAQS newsletters from the archive, as PDF.":"档案中的早期 PAQS 简报，PDF 格式。",
 "Archive":"档案",
-"One duplicate entry (YQSG Report 2026, listed twice in August 2026) is marked below for removal at migration, and the full back-catalogue — committee reports, congress papers library and webinar handouts — comes across category by category.":"一条重复记录（YQSG Report 2026，于 2026 年 8 月列出两次）已在下方标记，将于迁移时删除；完整的过往目录 — 委员会报告、大会论文库及网络研讨会讲义 — 将按类别逐一迁移。",
 /* journal */
 "Peer-reviewed · Asia–Pacific":"同行评审 · 亚太地区",
 "The journal of the Pacific Association of Quantity Surveyors":"亚太工料测量师协会期刊",
